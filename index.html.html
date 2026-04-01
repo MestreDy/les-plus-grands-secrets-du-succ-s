@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHANGE TA VIE EN 7 JOURS — La Masterclass qui va TOUT changer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #C8972A;
+    --jaune: #E8C96A;
+    --rouge: #1A2B4A;
+    --dark: #0B0F1A;
+    --blanc: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0B0F1A;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(135deg, #1A2B4A 0%, #243B61 50%, #1A2B4A 100%);
+    background-size: 300% 300%;
+    animation: gradShift 4s ease infinite;
+    text-align: center;
+    padding: 20px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes gradShift {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  }
+
+  .badge {
+    display: inline-block;
+    background: #1A2B4A;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 9vw, 88px);
+    line-height: 1;
+    color: var(--dark);
+    text-shadow: 4px 4px 0px rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: #fff; text-shadow: 3px 3px 0px #b84a00; }
+
+  .hero .soustitre {
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 800;
+    color: var(--dark);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.4;
+  }
+
+  .hero .emoji-row {
+    font-size: 32px;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* ========== COUNTDOWN ========== */
+  .countdown-bar {
+    background: var(--rouge);
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .countdown-bar .timer {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--jaune);
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 60px 20px; }
+
+  .section-dark  { background: #0F1520; }
+  .section-light { background: #141C2E; }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 56px);
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.1;
+  }
+
+  h2 .accent { color: #C8972A; }
+  h2 .jaune  { color: var(--jaune); }
+
+  /* ========== PROBLÈME ========== */
+  .problems {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .problem-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,107,0,0.08);
+    border-left: 4px solid var(--rouge);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .problem-item .ico { font-size: 28px; flex-shrink: 0; }
+
+  /* ========== PROMESSES ========== */
+  .promises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .promise-card {
+    background: linear-gradient(135deg, #141C2E, #1A2540);
+    border: 1px solid rgba(255,214,0,0.2);
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .promise-card:hover { transform: translateY(-4px); }
+  .promise-card .big-ico { font-size: 44px; margin-bottom: 12px; }
+  .promise-card h3 { font-size: 18px; font-weight: 900; color: var(--jaune); margin-bottom: 8px; }
+  .promise-card p { font-size: 14px; color: #aaa; line-height: 1.6; }
+
+  /* ========== PROF ========== */
+  .prof-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .prof-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C8972A, #E8C96A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    border: 4px solid var(--jaune);
+    flex-shrink: 0;
+  }
+
+  .prof-bio h3 { font-size: 22px; font-weight: 900; color: var(--jaune); margin-bottom: 6px; }
+  .prof-bio .titre { font-size: 13px; color: #C8972A; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .prof-bio p { font-size: 15px; color: #ccc; line-height: 1.7; }
+
+  .stats-row {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Playfair Display', serif; font-size: 36px; color: #C8972A; }
+  .stat .lab { font-size: 12px; color: #888; font-weight: 700; text-transform: uppercase; }
+
+  /* ========== TEMOIGNAGES ========== */
+  .temoignages {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .temo-card {
+    background: #141C2E;
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+  }
+
+  .temo-card::before {
+    content: '❝';
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 48px;
+    color: rgba(255,107,0,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .temo-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .temo-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #2a3a5a, #1a2540); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .temo-name { font-weight: 900; font-size: 15px; }
+  .temo-stars { color: var(--jaune); font-size: 13px; }
+  .temo-card p { font-size: 14px; color: #ccc; line-height: 1.7; font-style: italic; }
+
+  /* ========== CTA ========== */
+  .cta-section {
+    background: linear-gradient(135deg, #0B0F1A 0%, #111827 100%);
+    text-align: center;
+    padding: 70px 20px;
+    border-top: 3px solid var(--orange);
+  }
+
+  .price-block { margin: 30px 0; }
+  .price-ancien { font-size: 18px; color: #666; text-decoration: line-through; }
+  .price-actuel {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--jaune);
+    line-height: 1;
+    text-shadow: 3px 3px 0 #b84a00;
+  }
+  .price-actuel span { font-size: 32px; }
+
+  .garantie {
+    display: inline-block;
+    background: rgba(255,214,0,0.1);
+    border: 1px solid var(--jaune);
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: var(--jaune);
+    font-weight: 800;
+    margin-bottom: 30px;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, #C8972A, #E8C96A);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    padding: 22px 56px;
+    border-radius: 60px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 40px rgba(255,107,0,0.5);
+    transition: all 0.2s;
+    text-transform: uppercase;
+    animation: btnPulse 2s ease infinite;
+  }
+
+  @keyframes btnPulse {
+    0%,100% { box-shadow: 0 8px 40px rgba(255,107,0,0.5); }
+    50%      { box-shadow: 0 8px 60px rgba(255,107,0,0.9); transform: scale(1.02); }
+  }
+
+  .btn-cta:hover { transform: scale(1.05); }
+
+  .sous-btn { margin-top: 14px; font-size: 12px; color: #555; }
+
+  /* ========== REVEAL PAGE ========== */
+  #reveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0a0a2e;
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    overflow: hidden;
+  }
+
+  #reveal.show { display: flex; }
+
+  .poisson {
+    font-size: clamp(80px, 20vw, 180px);
+    animation: swim 3s ease-in-out infinite;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 40px rgba(0,200,255,0.5));
+  }
+
+  @keyframes swim {
+    0%,100% { transform: translateX(-15px) rotate(-5deg); }
+    50%      { transform: translateX(15px) rotate(5deg); }
+  }
+
+  .pigeon-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(42px, 12vw, 110px);
+    color: var(--jaune);
+    line-height: 1;
+    text-shadow: 5px 5px 0px #b84a00, 10px 10px 20px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+    animation: wobble 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes wobble {
+    0%   { transform: rotate(-2deg) scale(1); }
+    100% { transform: rotate(2deg) scale(1.03); }
+  }
+
+  .sous-pigeon {
+    font-size: clamp(16px, 4vw, 26px);
+    color: #aaa;
+    font-weight: 800;
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+
+  .confetti-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    top: -20px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .btn-rejouer {
+    background: transparent;
+    border: 2px solid var(--orange);
+    color: #C8972A;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 14px 36px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-rejouer:hover { background: var(--orange); color: #fff; }
+
+  /* ========== FLOATING ELEMENTS ========== */
+  .floating-emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 6s ease-in infinite;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0); }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-200px); }
+  }
+
+  /* ========== URGENCE BANNER ========== */
+  .urgence {
+    background: var(--rouge);
+    text-align: center;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: flash 1s ease infinite alternate;
+  }
+  @keyframes flash { from { opacity: 1; } to { opacity: 0.7; } }
+
+</style>
+</head>
+<body>
+
+<!-- URGENCE -->
+<div class="urgence">⚠️ ATTENTION — CETTE OFFRE EXPIRE DANS <span id="countdown2">07:43</span> ⚠️</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="badge">🔥 Offre limitée — 1 semaine seulement</div>
+    <h1>CHANGE TA VIE<br><span>EN 7 JOURS</span> 🚀</h1>
+    <div class="emoji-row">💰💼🧠⚡🏆</div>
+    <p class="soustitre">
+      Découvre la <strong>compétence N°1 du digital en 2024</strong> que 97% des gens ignorent encore.<br>
+      Rejoins les milliers d'entrepreneurs qui ont <u>tout transformé</u> avec ma Masterclass RÉVOLUTIONNAIRE !
+    </p>
+  </div>
+</div>
+
+<!-- COUNTDOWN BAR -->
+<div class="countdown-bar">
+  ⏰ Places disponibles : <strong style="color:var(--jaune);">3 sur 500</strong> &nbsp;|&nbsp;
+  Temps restant : <span class="timer" id="mainTimer">23:47:12</span>
+</div>
+
+<!-- SECTION PROBLÈME -->
+<section class="section-dark">
+  <h2>Tu te <span class="accent">reconnais</span> dans ça ? 😔</h2>
+  <div class="problems">
+    <div class="problem-item"><span class="ico">😤</span> Tu bosses comme un esclave mais ton compte bancaire dit ZÉRO</div>
+    <div class="problem-item"><span class="ico">😰</span> T'as essayé mille formations et rien n'a changé dans ta vie</div>
+    <div class="problem-item"><span class="ico">😢</span> Ton entourage ne croit pas en toi et te dit que tes rêves c'est impossible</div>
+    <div class="problem-item"><span class="ico">😡</span> Tu vois des gens moins intelligents que toi gagner 10x plus... INJUSTE ?</div>
+    <div class="problem-item"><span class="ico">🥺</span> Tu sens que tu passes à côté de ta VRAIE vie et ça te ronge de l'intérieur</div>
+  </div>
+  <p style="text-align:center;margin-top:36px;font-size:19px;font-weight:900;color:var(--orange);">
+    Si tu as coché au moins 1 case... <br>cette masterclass va TOUT CHANGER. 👇
+  </p>
+</section>
+
+<!-- SECTION PROMESSES -->
+<section class="section-light">
+  <h2>Ce que tu vas <span class="jaune">maîtriser</span> 🎯</h2>
+  <div class="promises-grid">
+    <div class="promise-card">
+      <div class="big-ico">💰</div>
+      <h3>Gagner sans travailler</h3>
+      <p>Le secret des revenus passifs que les riches cachent jalousement depuis des siècles.</p>
+    </div>
+    <div class="promise-card">
+      <div class="big-ico">🧠</div>
+      <h3>Le mindset des winners</h3>
+      <p>Reprogramme ton cerveau en 72h grâce à ma méthode exclusive testée sur moi-même.</p>
+    </div>
+    <div class="promise-card">
+      <div class="big-ico">📱</div>
+      <h3>La compétence qui paie</h3>
+      <p>LA compétence digitale la plus demandée — je te révèle tout dans le module 3 (valeur : 997€).</p>
+    </div>
+    <div class="promise-card">
+      <div class="big-ico">🌍</div>
+      <h3>Travaille de partout</h3>
+      <p>Laptop lifestyle garanti : plage de Bali ou café de Paris — toi tu es libre, ENFIN.</p>
+    </div>
+    <div class="promise-card">
+      <div class="big-ico">🤝</div>
+      <h3>Réseau exclusif</h3>
+      <p>Rejoins notre communauté privée de 47 000 entrepreneurs qui s'entraident pour la réussite.</p>
+    </div>
+    <div class="promise-card">
+      <div class="big-ico">⚡</div>
+      <h3>Résultats en 7 jours</h3>
+      <p>Pas dans 5 ans. Dans 7 JOURS. Les premiers résultats arrivent avant même de finir la formation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION PROF -->
+<section class="section-dark">
+  <h2>Ton <span class="accent">formateur</span> 👑</h2>
+  <div class="prof-wrapper">
+    <div class="prof-avatar"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEsASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5YxSgU/FLiqJGgUAU8ClAoAYBS4p+KUCgBmKUCn4oxQA3FGKfijFADMVWvrhYISRyx4Aq1M6xRl3OFHeuZvJjNOz9s8UhizTNIxZjUXekzmjPPakA8k4HPekJzQDRQMcCcjPNLnA9aRUZuAKlW3kK56CldBZjCAyjgZHNKrY6VYig3NgAn3xT2spuH8plB7kYouh8rKnFA4OKne3ePkrkeuKjkjdTkg89M0XFYjNBPHIpdrbaRs+1MBN3XGauWFyVfYxyDx9KpkkmjOCMGgRv44pCKqabcM7eU2TxnJq6RTERkUhFSEU0imBGRTSKkIppFADCKaRUhFNIoAYRSEU80hFAEZFIRT8UmKANMClxTsUuKAGgUoFOApcUANApcU4ClAoAbilxT8UYoAZilxT8UYoAztbZU099wzuIA+tc2OTXQeJDizUZxlunrXPikxoUdcYxRinou44q7Bbqo3Hr6VDlYuMWynFE7nCqTV+206RyC5wKlthl617WPOMCsZ1Gjop0U9xtjpFucbixNbVjo1mQF8kOfels4ORW7psB3ADk4x0rinVl3PQp0I9h2j+GraaZcwjBOMDjj8K7e08H6UIQr26SZH8SnH4etTeErJWEbsgIBzyOv/1h/SvQbW0iMIXapx8vIB9KSlJ9SpQiuh4/rfgfRisrRQBHYnkHIBx2FcFrXg0RZ8mYk44Eo4/MV9OXOiiZSQiMoHZf0/CuJ8WeH5IgzFRIOuSO1P2lSOqYvZUp6NHztqOiXNrHkx5x0IrGeFwSMc165q1k8LEFeK5+70y2nPzRqG7leK2p4ruc9XBfynnxBFNrf1rSPswzG25D0zWEynJ44FdkJqSujz5wcHZjrWVoplZfpW/jiucXO78a6OLmJSfQVojMaRTSKlIppFMRERTSKlIppFAEeKaRUhFNIoAYRTSKeRSEUAMNNp5FJigDWxS4p4FLigBoFLtpwFLigBoFLinAUoFADcUYp4FLigBmKMU/FLigDF8TR5s1k5+VwPzrnlrqfEa50p/Z1P61zAHFSxktuPnGavt9zpVCEkMKvxEMOaynub09h1o201sWkoyBms2GEZwKvwQYwec1zzsdVNNHR6dKpxuNb1gwBJwCc5+grl9PjkJAH5VvWqSqm4A4ziuOaO+Ddj0bwncr+7AI6EH2/wA4Fd3HeJFGvzAbf04ry7wfITNGrNsfdkEj3/wr0T+zpp7fcGKgjqAMex/z+tEGE0a1trUCRDeOh5z0rA8UarbzQsVZd4GBjiq0ui3e583QDLz024FU7vSWiT5pAeO/T+XNU22iUkmcNrCmV923g84PaubnQpIR2/nXda3a28W7aG3Ada46+Ul8nj1rLZm26Ob8QgGyPHOa46ZMEnHIrutVjEkDAcjHSuSuoCpOfpXfh5aWPLxUPeuY5BB/GukhVhAm4gnHaufkUq/rXSAHYM8HHNdqPPYwikIp5FIRVCIiKawqQimkUARkU0ipCKaaAIyKQinkU0igBhFNxUhptAG1ilxTsU7FADMUoFOApQKAEAoxTwKXFADMUuKfijFADcUYp2KXFAGdrq50mfjoAf1FcvDHvYKK7O+i82zmj/vIR+lcnYf61fU80mNCyReVgnvUsHI4FOvOccdKl09IwA8rBV96wmb0ie1JB71qWzDgc0WVxpQfEp2gcdOtWdthLJmGZQO3OK5ZN9jugktmdB4esvtLDYM+3vg12mj6KsyhSM45H4Vw3hyZ7KfKyBkIxXfeGtejibLtgOu08d81xzdmd9NXiaNlozwShinAPBA9q7O2uZYtOCJHk4rEh1q3kjeLYMA5yOcVJa65aQwNHI+GH3c8UlJIcoN9DTjtdQvVLM2z/D+lUdUt0t4HDThj0LZGc/5/pVmHxRpiweTNfQwkjuwH+fSsXWfEnhWB1EmpQueCdpyT9MVS12M37vxHPazG+13VmZe3vXI6hgMxK5H1ruNZ8VeFJ1KRq5wMEZx9MVxl5qWkXE5RA6KRlWzk4+lJxmnsUqkGtzCnI3EgYrA1mJGO9Rz0IFb2pDY52MCvYjuPWsC/OYm9jXRR3ucte1rGBJHmaPJxlgM1vEVjhd95CvXMgrbIr04bHkT3IiKaRUrCmEVZBERTWFSkUwigCMimkVIRTSKAIyKaRUhFNNADCKbTyKTFAG4BSgU/FLigBoFGKfilxQA0ClxTsUuKAGYpQKfijFADcUYp+KQigBoGDXILGYNTlhPASQgfTt+lbWu6tJp8yRRwLJldzFj+gxWNd38N7eK8cAUuoLZ+8G7jPepbGF2yqSWIAFUDcZ5CkgflTZ8ohjlj3Sk7hJuPT0xWzc6ppMGlyW+l2Thrgr5wuG3hSF7evJOM9KVirsyBctn7gP4mpYbuFWzLbOw/2ZSv+NUhTg3GMZ/GiyFc6fS7u0k+Wy1Wa0m/553Qyh+jqMj8Vx71q2utX1ldeRdqUdQGHIIYHoQRwQexGQa4LHOQcGr1jO7h45LoR7VLIWUkk5+6voTnPPHFZVKMZrY2pV5wejPbfCuqNdMrZYDvkfzql4t1SW3uSicKeMjjNcJ4Zt2e7ja1hv551OVZLllIPrxS+LNQ1yWSR765m/dAoTJtbBPQHCgk57npXBHDR5rJnpyxUuS7RR17XJXuz+/d2XgnPes2PVXDZeESn/aYj+RFZr8nJpvvXpRpqKsjyZ1ZSd2dPZeJBApB0mF1IwP38ox/48R+lXYPEekSZWazu7Mk5LI6yr7cEKf1NcesgC48qM+5HNNLc8ce2abgmJVJLZnocc8Fwha1uUuIlXqpOR/vKeV/LHvWZeZaNsVy2n3C215FO6PIiHJVJTGT9GHIq/caldTsWVGWHshbLEe7AAmsHRSd0zoWIclZot2Cb9QB6hAzZ/T+tahFT+EfDOqX6NLb2jRiQA7nJwB+NLf25tL+ayeSN5YTiQKfun0Poa0hVhfkT1MqlGolztaFUimEVKRTSK3MCIimkVIRTSKAIiKaRUpFNIoAiIppFSkUwigCMikxTyKbQB0GKUCnAU7FADMUoFPAoAoAbilxTwKNtADcUoFOxS4oAZikxUmKMUAcj41XZfW8o/iiIPvgn/GsqBQt1GB0JrovG9sXs4blRnymKt9G6fqP1rnRJ/pqKCAivUPctbD9WX5lbHtVGtm/iDMEYhc8ZPQGsh0aN2R1KspwQexoRLG0ox3ooxTAVm3dhU1hGZbyNB1JqA1r+Goc3SzMOM4Wom+WLZpTjzSSPbvhDp1rb6ha741YEgHjk1y/7QGgyaZqT31uubO6l2nH8LDkfmM12fwzwNQgbOApDE10PxI0VPEei32mArumXfA56JKpypPtng+xNeDGu6dVSe1z6OeHVSi4x3sfKLdBgA0yp7yCW2uHhmjaORGKsrDlWBwQfcHioSK+gR8y9w4pVGTSAVJCMGhgkOghMs8cKjLO4UD3JxXd32lwWkQiVQSWC5x74rH8A6W99rP2or+5sx5hJ6F/4R+fP0FdHq6zTzLFbrvlY/IvqQM/0rir1LzUU9j0MPStTcmtzpta1PUxpU9roIa3htYvnmGPlwO3q3f2rzrSbJ7aOWaXeZJJWBLHOcdT9cmu38D6te6h4ek0+6t44hly792LdSf89qoeJ3hJtookAIM0xYDGVklLJ/46AfxrHCNqo4G+NSlS5zCIppFSkUwivWPGIyKYRUpFNIoAiIppFSEU0igCIimkVKRTCKAIyKbUhFNxQB0YFLinAUoFADQKXFOxSgUANApQKeBS4oAZijFPxS4oAZijFPxRigClqlsLnTbiAjO6M4+oGR+orzoMBPuboTk/jXqOOhxXnOr2v2S/uLU8FH+T3U8ipZSNO4QXNgkgwWKg1R3211GsV23kzoNqXABIYDorgc8dmHPYg8Ym06YixVD/AAkg/wCfxqpdx/OWUVIFeaB4mwSjjsyMGB/Ko8H0NWre3kmYACuq0Dwubgq8/C8ZrOdaMFqbU6EqmxycFpI43uCqevrXU6HYujRM6EKMYFL4iW2gv4rOAALH8z/0q7e6pbxWERhdfMHUA1z1KkppWW510aUYSd3se0/CnSZ7qVFhjDE113iXSLiymkEitG6DOyvJfhj8RDppRxMsUi8HOPzrrtf+KcWsaqiXky7T8rOMKMV5FSk7NNO57dOqrppqx4/8YtJRNYXWUgYw3XyXIXj94Ojg9iR/L3rgvsJl5tZ4ph/dZgjj/gLHn8Ca+lfFf9garo00UJV4WAbaSCQRzXn/AIn+El5bTNJaqGiYbl+h5H869HBYr3OSXQ8vH4O9Tnh1PJ2sL1Dh7WVfqK09B8O3+p3CoAsEZ+9K/OB7DvXTW/ge9t5f3sOAOc4retLZNPTYDz0Nb1cVZe6c9HB3d57Fu1tLHRtGWws1IVTlmPLOx6sx9f8A9VZ/hwxzeJleQtthjkcBRlmYjaqgepLVW1e/IRhmqPhtpGvjcGR44y2x2UZO3qQPfFcUYPllJndOceaMFsj1i30DQLRLmeCYusdk0k5H3Q+z5se27gfWvKNQuHvLyW5k6yHp6ADAH4AAfhXR6zqZ8i4WynePTWcCCIqA8xAxub0UdcetcuRXVl9Nq8pdTkzKqnywjsiMimkVIRTSK9I8oiIppFSkUwigCIimkVIRTSKAIyKYRUhFNNAERFJinkU2gDp8UoFOApcUANxSgU7FLigBoFKBT8UoFADMUYp+KXFADMUYp+KMUAR7awPE+hPfzLdWwDShdrIWxux0Oa6PFIRSGcMdIu9PtPMuigMrkBFOduB6/wCelVCARtNdl4li36Uz45jdW/p/WuNk++aloaLGmsIpxnpmuvt77ZaHbXDs21latzSJzJHsbmuOvTvqd+Fq20MTVlu21CSfaW31R+yzyyf6ts+5rupjYiNjIVGBVC2jae53W0BwORkcCnCq7bCqUE3vuZWlaTq7KWhjJRfvNn7tbF74L1mdFcnzpCu4IDxj2r0fw1b2ll4bK/Z5bu4mOCbf5yjdhxnkmnmx1uJBPBYyrcq3FsJVMyr/ALmd2Dx19eKweIbfunTHCxUfeOY+GHhDX31qNdSE0OnRsGlVpc7wP4R9a+hL+6FxbbZAB0IryzS/EtxFePBqOny2jp9/KFSCB6HFdpDqNteWG4SrvZcgA9zXLVlUbu0dtCFNR5U/vOa8TXkK7kXHXmvPdVvPnbBxXReLrkC5fB6muF1Byz4zyadGPNqycRPl0RTvJnmfGeM1paPqIsrRre5tZWgkbekiLuwenOOh4rLYbQzVswpst409FAr0YUo1Fys8qdaVOXMtxJphcP5io6IBhQ4wfyqMipSKYRXVCChHlRx1JupLmZERTSKlIppFWQRMKYRUrCmEUAREU0ipGFNIoAiIppFSEU0igCIim4FSEUzFAHVAU4CnYpQKAG4pQKcBSgUANApcU4ClxQAzFKBTsUuKQDMUuKdijFADMUYp+KMUwK17B59pND/fQqPrjj9a88lP5969MUfMPqK8xum/0qdT2lYH8CaljQrjKg1JHdNAGCHFRI2YyPeoeHdgazkk9y4Np6F2K7iDb5m3+iep960odQilTM8nyr/yyHC1iR2EbASGc7c8gDkV33hTwj4a1WOIPeXIcn5z5n8uKxqOEVdnXQhUqO0ShpesQadfifT554c5GUcqcenFXo9W0MKzTWZdyeHDcj3z65rub74J6U2nR3NhqtyruVG0Mr9XC49utaWh/CXw/Fbf6dmUgsPMlckfL7cDnn8qwc4b2O2NGrtdHm6eM7iBlSS7/tG0AwIL0Fyg/wBlvvD861YNXtAobTrkrFIpKoXyUbOcfh2rb8SeDvBUe6CC0ie4ZiieS7LgjqetcNqXh7StLnf7Bcz3Dj+8+VT/ABqUqcvIU1Vho9TT1+8W5aOVG+994ehrn5WDSlj2oadguGPC+tVjICOvXmqjDlMp1Obccw8yWOIfxOB+tbbDmsTTQ0t8kmPlV8D64rdxXZRVkcFd3ZGRTGFSkUxhW5gREU0ipSKaRQBCwpjCpmFMIoAhIprCpWFMIoAiIppFSEU0igCJhTMVKRTMUgOtxS4pQKdimA3FLinAUuKAG4pcU4CjFACYoApwFLikMZijFPxSUANIpCKfigimIYB8w+teU6m2zVLr0858/wDfRr1gD5h9a8o1lcapdj/pu/8A6EaljQkT5/GmOdrZ71XjcqcHpU8hDAEVLGhyzuh3IfqDWjpOr/Y51kSSSEg545FZaqT0q3b2Uso4QGs5KNtTaEpJ3iek6V8RFisXhfUVXcRwSR0OadP8QoWhMX9psQT2JNcfo3hG91GUJGI0B7ucCuw0/wCE1/JafaXvLYAejCuV06S6noRxGIa2Mk+JGuDIlmHCv9+Zxzj2FQyXapAUU7iep9atX3hxtPcxGXeR3HSs+WwYYyS2KS5HsEnU6mfdSFuAetRJvmlW3hGXY4+lF5KqMQgyx4AFbvhzTvIhNxMuZXH5CtnaKuc8U5SshYYFtpbWFf4SSfrg1eI4qtLzqMXI+8f5GrZHFbUNYnPiVaZGRTSKkIppFbnOREU1hUhFNYUAREUxhUpFMIoAiIpjCpSKYwoAiIppFSEUwigCJhTTUjCmY96AOvxSgUoFOAoAaBS4pQKcBQA3FKBTsUAUDExRinYpcUgGYoxTsUYoAYRRinEU2VkjjaSRgiICzMxwAB1JoAr6jdwWFm93cuFjjGeTyx7Ae5ryq9ma5me4cANKxcgdMnmrvinWX1i/YoSLWLIhTp/wI+5rKjfKhT1HSpYIY3WnxMR7+1NYUgODmgZbidRzWtpt4ikZwCKwgR1FOV9pGDUSgpGkKjizu7bWJI0xHMU47Gte08TzLEITOxUDgMa80W6YL945qSG+lXJBArB4ZM6Vi5I9FfVRMSZSCf0rE1nVkWEiMgnsPWuYN/KQAXzV7RbCW8nEs27YOg9aSoRhqxvEzqe6jQ8P6dJPKtxMuT1A7Cut2iOLaMlvanabZ+VbKw+Rf72OT9Kc6A84IHb3rnqVOZnXSpckTl/EzPbW/mxHEkbBlPvkVc0XVIdSgJA2TIBvj/qPasfxndKZfsyHJX5n9j2H9fyrB066ls5kuYT88R6f3lPUGu+grQPMxLTqaHohFNIplhdwX1qtzbtuRu3dT3B96lYVuc5GRTCKkIppFAERFMYVK1MYUAREUwipSKYwoAiYUxhUpFRsKAImFNIqRhTCKAOwApcUoFKBQAAUAUoFOAoGJigCnYopCExS4pcUYoAbijFOxVHWdUstJtzNeShT/DGOXc+w/r0oGWZGSONpJHVEQFmZjgAeprznxf4lfU2azsyyWSnk9DKR3PoPQfnVbxJ4jvNYYxY8i0ByIVOc+7Huf0rDoAFPJoPqKTvTqQBuzSUY9KBSsMeppNxU5UkH1FJS44oAAxLZPOalSN5MDFOtVBfkZrVtbfcQBgVEp2NIwuM06xXcCw3Gu00OzSPa0qDHaP1+tZum2yqBtHPckV0lhF5S7ieo+9/hXDWq3PSw9FI0SGk+aTqOi+n+fSsfxHqUem2pYBWnkyI19+5PsP8A61T6nq1vp1oZG+dicIoPLt6D/HtXn2q3s97dPPOwaRuOOijso9qWHouo7vYrFYhU1yrco3cjTSs7sWYkkk9Se5qOAcuP9mnP60kHLv8AQV6h4xJpeoXGmXXmwNlT99Cflcf4+9dvpep2uoxboHw4HzRt95f8R7iuBlX5qImeORZI3ZHU5VlOCKBHpLCmkVzFh4mnjwl9CJh/fj4b8R0P6VvWN/aXy5tplc90PDD8KYExFMYVIRTGFAERFNYVIaYRQBEwpjCpWqNhQBEwpuKkYUzFAHY0oFGKcBSGJilxRilxQIKUCgCqGr6zpulL/plyqv2iX5nP/AR/XFAy/iqGsaxp2kpm9uArkZES8u34f44ri9a8bX1yGi06P7HEeN5OZD+PQfh+dcq7PJI0kjM7scszHJP1NAHT6141v7otHp6/Yov72cyH8eg/D865iV5JXMkrs7t1ZiST+Jo25IFKRxQBGaKcRzSYoEIw4BoqRlzGaiFIYop4UHkdaaBT14pgKY/lyKWJM8VLHhhjOD603a0b5IrNpotNMt2tpuYEHiuh02yAAZjn1yaxtPuEHDCt21ugFARAa5arkdtGMdzTt8JjCj/PtRqOqJZwb3JLHhFHVv8AD61mX2pCBMHBc/dQd/8A61Yc0skjmWVt0h/ID0FRSw7m7vY0rYlU1aO4+/vJrmYzTMDIRgAdEHoKpnk0480EcV6KSSsjzG3J3ZBJRa9GPqaJjgE+gp0A2RLn0oENkWmAVM44pmKABhlfpTBlSGUlWHQg4IqUUwjBxQBq2HiG8twEuVF1H6k4cfj3/Gt+x1OyvhiGUB/+eb8N/wDX/CuKxTCv5igD0IimNXJWOt31rhJCLiMfwueR9DW9ZaxY3eFEnlSH+CTj8j0NAi21RmpiKjYUwImFMqQimEUAdjSiq1/fWdhF5l5cxwL23nk/QdTXLap45iTKabaNIe0k3A/BRz+ZFIZ2fv8AnWLq3inSNPynn/aZh/yzg+b826CvPdU1rVNSyLu7doz/AMs1+VPyH9azwKAOi1fxjqt7lLYiyhPGIzlyPduv5YrnW3MxZiWYnJJOSaUCnYoAaBSgU4CgjjA6mgQIOp9aGFSAACkYUDISKTpUjDFMxzQBLGMgiquMMR6GrcFQ3K4mb86AGrUiiolqRTQBIBViNsjDDIPaq4pkspOUQ49TQBaSWBZtoyx9AM1ak1QQAJDtBPducfhWTGdrYIIXGTg4J/GonHNQ4Rb1NFUklozYRy7GR2Lu3JYnOaUnJrKt52iODynp6fStJHVlDKcg9CKtGbH00mlpD0pgVrj7h9yBUq/dAqG4PzxJ6tuNT9qQAPTt2pCKUik9j+dAAKSQd/SnDrQaAIqSjK8gHODR74OKYCEUxlyKkpMUAT2epXtnhYpiyD+B+V/+t+FbFp4gt5MLcxtC394fMv8AiK58imkUgO1jkimQSRSLIp7qcigiuLieSF98Mjxt6qcVdj1q/RdpeN/dk5oAzZpZZ5TLPI8sjdWdiSfxNNApwFKBQAgFKBTgKXFMBoFLilxS0gI1bLHPY4pxGcEHBFRsNsp9xmpV6UACsR95fxFKWXBOc0jDikPIoAQ88mmmn4ppFAEkPWi7jz+8H8I5+lEPWrBG7g9CMUAZwGGxT14701lKkqeqnH4U9FLMAKAEkYhcDqevsKbDjfyMgetTumFxg5qO1A81lPpxQA913sGU4I9BmlumeSRpJCS7HJJwM/hVhUVl/vfjTWh44wPoKAM5hg1LbzNE3qp6ipJoO4quUYdjSA1YnV1BByDT3HYVl20xibB+6eo9PetHzB5ZcHPGR70wKjHffHHRRgVaqlaczMau0ALSEZpaDQAwlh0GfxpjIX++xPsOBUhppoAaqgcAYpzfdA9aQdeKV/vY9qAG0UtGKYDSKQin4pMUgGEUmKkIpMUARAUoFApaYBigUtFIAFFFBoAjm6BvQ06P0pWG5SvqKbEcgH1FAD2HFIBT6aBQAhpjVIRTGoAWL71Wh2qrH1qz/DQBDeQtvEiLu4wRTLddj89aujlARVV8i4oAsHkiqhXZfKOxq1nGKrznN3EfegC2YucqcUqoc/MaSSUKKrh5JW4yBQBNLtAOO1RW0YbLEUkuQAufrU8AwoFAFea0BPy8GmLFJDG4ZvlHQe9XW++BUN8dsDe5oAr2I5Y+9W6r2K4iqyOtACUjEgZFLQaAGE5/+tTSpPXpTwKKAEUc008kmpDwKZigAoooxQAYpMU6koACKTFLS9aAIJBiQj8aSnTD7re2KZQA4UtIKdQAUlLRTAQVGvyuR6GpKZIMMp9eKQEo6UlKh4pe9ADTUbVKajYUACdasr92qydasr0oALRt0eD1HFMnH74Gm2x2XUidic1NOuSDQAsgygNU5Dm4T25rQAyoqiqg3hHYCgCREaVvap9oRNop4ARQBximnnrQBE65kT8f6VNCQQR6UxsbjSWfLOfegCT/AJaiq2pnCBfU1aX75PpVPUCWmRaAJLYYjFS4pIxhRThQAYpuKfSGgBuKTHNONAoAa3YU00p5JNHWgBO9FLRQAlFLSUAJ3pkkgRsGnmq7r5jsT2OKAJJeYM+hqIGp0G5CPUVVBPTvQBOtLTFNPBoAWkoooAKSQboyB16inClWmAyI5APYjNPqJBtZk9Dx9DUwFIBCKYakPSmMKAGrwasJ0qv3qaI8UAQzEpdq3qKuZyBxVO+GNjehxVqI5jBoAlHSqacXjn/ZqxG2SQaYgH2xx/sigBd570u6nlBmgqAKAIn7miwP7tj6mi44U/SixGIaAJjwpNUp/mvgPQVdkI4HvVKH5rmR/figC0BgU4CkFLigA7Uhp1NagBKRuFpRTXPOKAEFFFFABRS0lABQaKQ9KAGkgDJpsA/dgkcnmmzH5cDqeKkHAAoASE1WmG2Zh75qxFxUV4P3qn1WgBiNUqmqw4ep0oAkFLTRTqAAU5elNFOXpQBHMMOr+vymnqeKLgfuW+maI+VzQAtNNPpjcUAMNSwnioyKfF1oAS9GYG9uamt+YBTLgZhce1LZEmIUAIrYnx609eL1v9wf1qKTi4FSr/x9/VB/M0ATnrTe9KelNx/OgCG7OIzT7QYgFR3v3TUtv/qRQATnaufQZqvZKdu715p1+SI2p1qAIhQBNRRQaACkNFFACdBUfU5pzn5aQUAFLTaWgAopKKAFqNzTjUMhoAbndMB2HNSEkmorf+I98089aAP/2Q==" alt="Andy Jefferson" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+    <div class="prof-bio">
+      <h3>Andy Jefferson</h3>
+      <div class="titre">🏆 🏆 Coach #1 en Croissance Personnelle &bull; Fondateur de la Méthode Jefferson™ 🏆</div>
+      <p>
+        À 22 ans j'étais <strong>sans vision, sans revenus, sans clarté</strong>. Mon entourage ne croyait pas en moi. 
+        Aujourd'hui ? J'accompagne des milliers d'entrepreneurs depuis mon penthouse à Dubaï. 
+        J'ai formé plus de <strong>47 000 personnes</strong> à travers le monde. 
+        <em>La Méthode Jefferson™ est le fruit de 10 ans d'expérience condensés pour toi.</em>
+      </p>
+      <div class="stats-row">
+        <div class="stat"><div class="num">47K</div><div class="lab">Élèves coachés</div></div>
+        <div class="stat"><div class="num">2.3M€</div><div class="lab">Généré en digital</div></div>
+        <div class="stat"><div class="num">97%</div><div class="lab">Taux de réussite*</div></div>
+        <div class="stat"><div class="num">3</div><div class="lab">Ferraris</div></div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:11px;color:#444;">*Taux de réussite calculé sur les 3 élèves qui ont répondu au questionnaire de satisfaction.</p>
+</section>
+
+<!-- SECTION TEMOIGNAGES -->
+<section class="section-light">
+  <h2>Ils ont <span class="jaune">tout changé</span> ✨</h2>
+  <div class="temoignages">
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="temo-avatar">👨‍💼</div>
+        <div>
+          <div class="temo-name">Julien M. — Grenoble</div>
+          <div class="temo-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"J'étais vendeur en supermarché. Après la masterclass de Andy, j'ai quitté mon CDI et maintenant je gagne 8 000€/mois depuis mon salon. MA FEMME N'EN REVIENT PAS."</p>
+    </div>
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="temo-avatar">👩‍🦰</div>
+        <div>
+          <div class="temo-name">Amélie T. — Lyon</div>
+          <div class="temo-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"Honnêtement je suis rentrée sceptique. 7 jours après le module 1, j'ai déjà récupéré 3x le prix de la formation. KÉVIN EST UN GÉNIE. Je l'ai recommandé à toute ma famille."</p>
+    </div>
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="temo-avatar">🧔</div>
+        <div>
+          <div class="temo-name">Bastien F. — Toulouse</div>
+          <div class="temo-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"J'étais au RSA. Aujourd'hui j'ai une Rolex et deux appartements en location. Merci Andy, t'as changé le cours de ma vie frère. ON EST LÀ."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2 style="color:#fff;">PRÊT À <span class="jaune">TOUT CHANGER</span> ? 🔥</h2>
+  <div class="price-block">
+    <div class="price-ancien">Valeur réelle : 1 997€</div>
+    <div class="price-actuel"><span>seulement</span><br>97€</div>
+    <div style="font-size:12px;color:#555;margin-top:4px;">(pour cette semaine uniquement, je me bats contre mon comptable)</div>
+  </div>
+  <div class="garantie">🛡️ Garantie remboursement 30 jours — Zéro risque pour toi !</div>
+  <br>
+  <button class="btn-cta" onclick="revealPrank()">
+    🚀 OUI, JE VEUX CHANGER MA VIE MAINTENANT !
+  </button>
+  <div class="sous-btn">✅ Accès immédiat &nbsp;·&nbsp; ✅ Paiement sécurisé &nbsp;·&nbsp; ✅ Résultats garantis</div>
+</div>
+
+<!-- REVEAL PAGE -->
+<div id="reveal">
+  <div class="confetti-container" id="confettiContainer"></div>
+  <div class="poisson">🐟</div>
+  <div class="pigeon-text">VOUS ÊTES<br>UN VRAI PIGEON !</div>
+  <p class="sous-pigeon">
+    Joyeux <strong style="color:var(--orange);">Poisson d'Avril</strong> ! 🎣<br>
+    Vous venez de tomber dans le panneau du pseudo-coach Facebook 😂
+  </p>
+  <button class="btn-rejouer" onclick="resetPage()">↩ Recommencer la blague</button>
+</div>
+
+<script>
+  // Countdown timers
+  function startTimer(id, seconds) {
+    let s = seconds;
+    const el = document.getElementById(id);
+    if (!el) return;
+    setInterval(() => {
+      s = Math.max(0, s - 1);
+      const h = String(Math.floor(s / 3600)).padStart(2, '0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${sec}`;
+    }, 1000);
+  }
+
+  function startTimer2(id, seconds) {
+    let s = seconds;
+    const el = document.getElementById(id);
+    if (!el) return;
+    setInterval(() => {
+      s = Math.max(0, s - 1);
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      el.textContent = `${m}:${sec}`;
+    }, 1000);
+  }
+
+  startTimer('mainTimer', 85632);
+  startTimer2('countdown2', 463);
+
+  // Reveal prank
+  function revealPrank() {
+    const reveal = document.getElementById('reveal');
+    reveal.classList.add('show');
+    spawnConfetti();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function resetPage() {
+    const reveal = document.getElementById('reveal');
+    reveal.classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('confettiContainer').innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function spawnConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#FF6B00','#FFD600','#E8000D','#00C8FF','#fff','#8B00FF'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 10) + 'px';
+      piece.style.height = (6 + Math.random() * 10) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (3 + Math.random() * 5) + 's';
+      piece.style.animationDelay = (Math.random() * 3) + 's';
+      container.appendChild(piece);
+    }
+  }
+
+  // Floating fire emojis on hero
+  const hero = document.getElementById('hero');
+  const emojis = ['🔥','💰','🚀','⚡','💎','🏆'];
+  setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'floating-emoji';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = (10 + Math.random() * 80) + '%';
+    el.style.bottom = '0';
+    el.style.animationDuration = (4 + Math.random() * 4) + 's';
+    el.style.animationDelay = '0s';
+    hero.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }, 800);
+</script>
+</body>
+</html>
